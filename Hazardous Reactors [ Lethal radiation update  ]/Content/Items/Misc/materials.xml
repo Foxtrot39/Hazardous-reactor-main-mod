@@ -23,7 +23,7 @@
     <AiTarget sightrange="1000" static="true" />
   </Item>
   <Override>
-    <Item name="" identifier="fulgurium" category="Material,Alien" Tags="smallitem,ore" maxstacksize="32" cargocontaineridentifier="metalcrate" canbepicked="true" scale="0.5" impactsoundtag="impact_metal_light">
+    <Item name="" identifier="fulgurium" category="Material,Alien" Tags="smallitem,ore,alienore" maxstacksize="32" cargocontaineridentifier="metalcrate" canbepicked="true" scale="0.5" impactsoundtag="impact_metal_light">
       <PreferredContainer primary="storagecab" />
       <PreferredContainer secondary="wreckstoragecab" amount="1" spawnprobability="0.02" />
       <PreferredContainer secondary="ruinstorage,ruinstoragesmall" amount="1" spawnprobability="0.05" />
@@ -55,7 +55,7 @@
         <RequiredItem items="cuttingequipment" type="Equipped" />
       </LevelResource>
     </Item>
-    <Item name="" identifier="incendium" category="Material,Alien" Tags="smallitem,ore" maxstacksize="32" cargocontaineridentifier="metalcrate" canbepicked="true" scale="0.5" impactsoundtag="impact_metal_light">
+    <Item name="" identifier="incendium" category="Material,Alien" Tags="smallitem,ore,alienore" maxstacksize="32" cargocontaineridentifier="metalcrate" canbepicked="true" scale="0.5" impactsoundtag="impact_metal_light">
       <PreferredContainer primary="storagecab" />
       <PreferredContainer secondary="wreckstoragecab" amount="1" spawnprobability="0.02" />
       <PreferredContainer secondary="ruinstorage,ruinstoragesmall" amount="1" spawnprobability="0.05" />

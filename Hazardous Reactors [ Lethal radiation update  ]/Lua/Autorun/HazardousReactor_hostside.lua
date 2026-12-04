@@ -4,27 +4,39 @@ LuaUserData.MakeFieldAccessible(Descriptors["Barotrauma.Items.Components.Reactor
 
 local geigerRadsIndex = {}
 
+local STALE = 2.5 -- seconds, the hook runs once per second
+local seen = {} -- item -> character -> { rads, time }
+
 Hook.Add("geigercount", "geigereffect", function(effect, deltaTime, item, targets, worldPosition)
-  local c = targets[1]
-  if not c then
-    item.condition = 101
-    return
-  end
+local c = targets[1]
+if not c then
+item.condition = 101
+return
+end
 
-  if not geigerRadsIndex[item] then
-    geigerRadsIndex[item] = 0
-  end
+local perItem = seen[item]
+if not perItem then
+perItem = {}
+seen[item] = perItem
+end
 
-  local r = c.CharacterHealth.GetAffliction("radiationgeiger")
-  local rads = 0
-  if r then
-    rads = r.Strength
-  end
+local r = c.CharacterHealth.GetAffliction("radiationgeiger")
+local rads = 0
+if r then rads = r.Strength end
 
-  local deltaRads = math.max(rads - geigerRadsIndex[item], 0)
-  item.condition = 100 - (deltaRads * 10)
-  geigerRadsIndex[item] = rads
+local now = Timer.GetTime()
+local last = perItem[c]
+perItem[c] = { rads = rads, time = now }
+
+if not last or now - last.time > STALE then
+item.condition = 100 -- first reading for this character: baseline only
+return
+end
+
+item.condition = 100 - (math.max(rads - last.rads, 0) * 10)
 end)
+
+Hook.Add("roundEnd", "geigereffect.reset", function() seen = {} end)
 
 function replaceEntity(current, prefab, ...)
   local args = {...}

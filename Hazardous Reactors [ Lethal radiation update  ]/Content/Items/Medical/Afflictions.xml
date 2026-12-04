@@ -329,7 +329,7 @@
           <Conditional IsPlayer="true" />
         </StatusEffect>
         <StatusEffect target="Character">
-          <sound file="%ModDir%/Content/Items/Medical/fleshburn.ogg" type="OnUse" range="250.0" loop="true" volume="0.8" />
+          <sound file="%ModDir%/Content/Items/Medical/fleshburn.ogg" range="250.0" loop="true" volume="0.8" />
         </StatusEffect>
       </Effect>
       <icon texture="%ModDir%/Content/UI/HazardousIconsAtlas.png" sourcerect="384,0,128,128" color="139,60,42,255" origin="0,0" />
